@@ -1,46 +1,46 @@
-# Demo
+# CyberSentryAI – Capstone Demonstration
 
-A short walkthrough of the tool running end to end.
+## 1. Run the Application
 
-## Record a short demo (2 to 3 minutes)
-Show these steps on screen (a screen recording, or a few clear screenshots):
-
-1. Install and configure:
-   ```
-   pip install -r requirements.txt
-   export QWEN_BASE_URL="http://your-server:8000/v1"
-   export QWEN_API_KEY="your-api-key"
-   ```
-2. Show the help so viewers see the options:
-   ```
-   python logtriage.py --help
-   ```
-3. Run it on a real log and generate a rule:
-   ```
-   python logtriage.py --input ssh_auth_log.txt --output results.csv --rule sigma --rule-out rule.txt
-   ```
-4. Open `results.csv` and `rule.txt` to show the output.
-5. Run the tests to show they pass:
-   ```
-   python -m pytest
-   ```
-6. Run the Semgrep static analysis scan:
-   ```
-   semgrep scan --config auto logtriage.py
-   ```
-
-## Example run
-
-```
-$ python logtriage.py --input ssh_auth_log.txt --rule sigma --rule-out rule.txt
-Connected. Model: Qwen/Qwen2.5-Coder-7B-Instruct
-Assessing 200 entries from ssh_auth_log.txt ...
-  BENIGN     121
-  SUSPICIOUS  58
-  MALICIOUS   21
-Wrote triage_results.csv
-Wrote rule.txt
+```bash
+python logtriage.py --input ssh_auth_log.txt --output results.csv --json results.json --rule sigma --rule-out rule.txt --limit 25
 ```
 
-Put your recording link (or screenshots) here, plus one or two sentences about
-what the tool does and what you would improve next.
+## 2. Demonstration Results
+
+- Total events analyzed: 25
+- Benign events: 16
+- Suspicious events: 8
+- Malicious events: 1
+
+## 3. Generated Output Files
+
+- results.csv
+- results.json
+- rule.txt
+
+## 4. Unit Testing
+
+```bash
+python -m pytest
+```
+
+Result: 5 tests passed.
+
+## 5. Security Analysis
+
+```bash
+semgrep scan --config auto logtriage.py
+```
+
+Result: Zero findings in the application file.
+
+The repository-wide scan identified two unpinned GitHub Actions references that require further security improvement.
+
+## 6. Continuous Integration
+
+The GitHub Actions workflow completed successfully.
+
+## 7. Conclusion
+
+CyberSentryAI demonstrates how artificial intelligence can assist cybersecurity analysts with log classification, suspicious activity detection, and automated detection rule generation. AI-generated results and Sigma rules require human verification before production use.
