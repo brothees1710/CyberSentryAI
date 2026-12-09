@@ -1,37 +1,48 @@
 # CyberSentryAI
 
-## Description
-CyberSentryAI is an AI-powered cybersecurity tool that analyzes security logs and identifies potential threats. It uses the Qwen AI model to classify log entries as benign, suspicious, malicious, or unknown.
+## Project Overview
+CyberSentryAI is an AI-powered security log analysis tool developed for the IS2083 Lab 7 Capstone Project.
 
 ## Features
-- Automated security log analysis.
-- Severity classification.
-- Batch processing of up to 200 log entries.
-- Export results in CSV and JSON formats.
-- AI-generated Sigma detection rules.
-- Prompt injection defense.
-- Offline testing and input validation.
+- Automated security log analysis
+- Benign, suspicious, and malicious event classification
+- CSV and JSON report generation
+- Automated Sigma rule generation
+- Unit testing with Pytest
+- Static security analysis with Semgrep
+- GitHub Actions continuous integration
 
-## Requirements
-- Python 3
-- Jupyter Notebook
-- OpenAI Python library
-- Access to a compatible AI model and API key.
+## Installation
 
-## How to Run
-1. Download or clone this repository.
-2. Open the Jupyter notebook.
-3. Install the OpenAI library using `pip install openai`.
-4. Enter your API key when prompted.
-5. Select your security log dataset.
-6. Run the notebook cells in order.
+```bash
+git clone https://github.com/brothees1710/CyberSentryAI.git
+cd CyberSentryAI
+pip install -r requirements.txt
+```
 
-## Results
-CyberSentryAI processed 200 log entries:
-- Benign: 120
-- Suspicious: 71
-- Malicious: 7
-- Unknown: 2
+## Usage
+
+```bash
+python logtriage.py --input ssh_auth_log.txt --output results.csv --json results.json --rule sigma --rule-out rule.txt --limit 25
+```
+
+## Testing Results
+- Unit tests: 5 passed
+- Local Semgrep scan: 0 findings in logtriage.py
+- GitHub Actions: Successful workflow execution
+- Repository-wide Semgrep scan: 2 findings involving unpinned GitHub Actions references
+
+## Demonstration Results
+- Total events analyzed: 25
+- Benign: 16
+- Suspicious: 8
+- Malicious: 1
+
+## Security Limitations
+AI-generated classifications and Sigma rules require human review and validation before production use.
 
 ## License
 MIT License.
+
+## Author
+Angel Hernandez
